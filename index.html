@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vida da Lívia em um Ano — Edição Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --azul-marinho: #0b2559;
+      --azul-royal: #16429c;
+      --azul-claro: #eaf1ff;
+      --amarelo-ouro: #f5c518;
+      --amarelo-suave: #fff8d6;
+      --branco: #ffffff;
+      --papel-jornal: #fcfbf7;
+      --texto-escuro: #141b29;
+      --texto-suave: #4a5568;
+      --borda-editorial: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--papel-jornal);
+      color: var(--texto-escuro);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Barra Superior de Edição */
+    .top-ticker {
+      background-color: var(--azul-marinho);
+      color: var(--branco);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 8px 0;
+      border-bottom: 3px solid var(--amarelo-ouro);
+    }
+
+    .ticker-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .user-status-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-pill {
+      background-color: var(--amarelo-ouro);
+      color: var(--azul-marinho);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.74rem;
+    }
+
+    /* Cabeçalho Estilo Jornal (Masthead) */
+    .newspaper-header {
+      background-color: var(--branco);
+      border-bottom: 4px double var(--azul-marinho);
+      padding-top: 22px;
+    }
+
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.2fr 1fr;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 22px;
+    }
+
+    .header-meta-left,
+    .header-meta-right {
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+      border-top: 1px solid var(--borda-editorial);
+      border-bottom: 1px solid var(--borda-editorial);
+      padding: 12px 0;
+    }
+
+    .badge-edition {
+      display: inline-block;
+      background-color: var(--amarelo-ouro);
+      color: var(--azul-marinho);
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      border-radius: 3px;
+    }
+
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .site-logo {
+      width: 118px;
+      height: 118px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid var(--azul-marinho);
+      box-shadow: 4px 4px 0px var(--amarelo-ouro);
+      background-color: #f7e67d;
+    }
+
+    .brand-titles h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.65rem;
+      font-weight: 900;
+      color: var(--azul-marinho);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--azul-royal);
+      margin-top: 6px;
+    }
+
+    .weather-box {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .weather-box strong {
+      color: var(--azul-marinho);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+    }
+
+    .storage-badge {
+      font-size: 0.72rem;
+      color: var(--azul-royal);
+      font-weight: 700;
+    }
+
+    /* Navegação por Cadernos / Editorias */
+    .newspaper-nav {
+      background-color: var(--azul-claro);
+      border-top: 2px solid var(--azul-marinho);
+      padding: 10px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--azul-marinho);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--azul-royal);
+      border-bottom-color: var(--amarelo-ouro);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Botões */
+    .btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--azul-marinho);
+      color: var(--branco);
+      border-color: var(--azul-marinho);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--azul-royal);
+      box-shadow: 3px 3px 0 var(--amarelo-ouro);
+    }
+
+    .btn-outline {
+      background-color: var(--branco);
+      color: var(--azul-marinho);
+      border-color: var(--azul-marinho);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--amarelo-ouro);
+    }
+
+    .btn-user-logout {
+      background-color: var(--amarelo-suave);
+      color: var(--azul-marinho);
+      border-color: var(--azul-marinho);
+    }
+
+    .btn-user-logout:hover:not(:disabled) {
+      background-color: var(--amarelo-ouro);
+    }
+
+    .btn-secondary {
+      background-color: var(--amarelo-ouro);
+      color: var(--azul-marinho);
+      border-color: var(--amarelo-ouro);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #e0b20c;
+    }
+
+    .btn-danger {
+      background-color: #dc2626;
+      color: var(--branco);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background-color: #b91c1c;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .btn-full {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    /* Conteúdo Principal */
+    .main-content {
+      padding-top: 30px;
+      padding-bottom: 56px;
+    }
+
+    /* Painel Publicador Exclusivo da Lívia */
+    .publisher-box {
+      background-color: var(--branco);
+      border: 2px solid var(--azul-marinho);
+      border-left: 8px solid var(--amarelo-ouro);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 25px rgba(11, 37, 89, 0.08);
+    }
+
+    .publisher-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--borda-editorial);
+    }
+
+    .publisher-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .publisher-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--azul-marinho);
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+
+    .tag-admin {
+      display: inline-block;
+      background-color: var(--azul-marinho);
+      color: var(--amarelo-ouro);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .publish-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--azul-marinho);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--borda-editorial);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background-color: var(--branco);
+      color: var(--texto-escuro);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--azul-royal);
+      box-shadow: 0 0 0 3px var(--azul-claro);
+    }
+
+    .media-preview-box {
+      background-color: var(--papel-jornal);
+      border: 1.5px dashed var(--azul-marinho);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .media-preview-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--azul-marinho);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .media-preview-frame img,
+    .media-preview-frame video {
+      max-height: 240px;
+      max-width: 100%;
+      border-radius: 6px;
+      display: block;
+      background-color: #071738;
+    }
+
+    /* Paywall / Aviso de Cadastro */
+    .paywall-card {
+      background: linear-gradient(135deg, var(--azul-marinho) 0%, var(--azul-royal) 100%);
+      color: var(--branco);
+      border: 3px solid var(--amarelo-ouro);
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 32px;
+      text-align: center;
+      box-shadow: 0 12px 24px rgba(11, 37, 89, 0.15);
+    }
+
+    .badge-exclusive {
+      background-color: var(--amarelo-ouro);
+      color: var(--azul-marinho);
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+
+    .paywall-card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      margin: 12px 0 8px;
+    }
+
+    .paywall-card p {
+      max-width: 650px;
+      margin: 0 auto 20px;
+      color: #e2e8f0;
+    }
+
+    .paywall-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .paywall-buttons .btn-primary {
+      background-color: var(--amarelo-ouro);
+      color: var(--azul-marinho);
+      border-color: var(--amarelo-ouro);
+    }
+
+    /* Divisor de Seção */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 2px solid var(--azul-marinho);
+    }
+
+    .section-divider span {
+      padding: 0 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--azul-marinho);
+    }
+
+    /* Grade Editorial de Notícias */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 28px;
+    }
+
+    .news-card {
+      grid-column: span 6;
+      background-color: var(--branco);
+      border: 1px solid var(--borda-editorial);
+      border-top: 4px solid var(--azul-marinho);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 4px;
+    }
+
+    .news-card:first-child {
+      grid-column: span 12;
+      border-top: 6px solid var(--amarelo-ouro);
+    }
+
+    .news-card:first-child .article-headline {
+      font-size: 2.15rem;
+    }
+
+    .article-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--azul-royal);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .article-category {
+      background-color: var(--amarelo-suave);
+      color: var(--azul-marinho);
+      padding: 3px 8px;
+      border: 1px solid var(--amarelo-ouro);
+      border-radius: 3px;
+    }
+
+    .article-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--azul-marinho);
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    /* Área de Mídia (Foto e Vídeo) */
+    .photo-figure {
+      margin: 14px 0 18px;
+      background-color: var(--papel-jornal);
+      border: 1px solid var(--borda-editorial);
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      background-color: #071738;
+    }
+
+    .article-media {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      background-color: #071738;
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+
+    .news-card:first-child .article-media {
+      max-height: 550px;
+    }
+
+    .photo-locked .article-media {
+      filter: blur(22px) brightness(0.72);
+      transform: scale(1.06);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: rgba(11, 37, 89, 0.62);
+      color: var(--branco);
+    }
+
+    .lock-overlay span {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      max-width: 360px;
+    }
+
+    .photo-caption {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--texto-suave);
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--borda-editorial);
+    }
+
+    .article-body {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.02rem;
+      color: var(--texto-escuro);
+      line-height: 1.75;
+      white-space: pre-line;
+    }
+
+    .article-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--borda-editorial);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 37, 89, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      background: var(--branco);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 10px;
+      border-top: 6px solid var(--amarelo-ouro);
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--texto-suave);
+      line-height: 1;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--azul-claro);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: var(--azul-claro);
+      border: none;
+      padding: 8px 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--azul-marinho);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--azul-marinho);
+      color: var(--branco);
+    }
+
+    .tab-btn.tab-livia.active {
+      background: var(--amarelo-ouro);
+      color: var(--azul-marinho);
+    }
+
+    .auth-form h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--azul-marinho);
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .form-hint {
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+      margin-bottom: 16px;
+    }
+
+    .auth-feedback {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .auth-feedback.error {
+      color: #dc2626;
+    }
+
+    .auth-feedback.success {
+      color: #15803d;
+    }
+
+    /* Toast */
+    .toast-notification {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background-color: var(--azul-marinho);
+      color: var(--branco);
+      border-left: 5px solid var(--amarelo-ouro);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(11, 37, 89, 0.25);
+      z-index: 2000;
+      max-width: 360px;
+    }
+
+    /* Rodapé */
+    .newspaper-footer {
+      background-color: var(--azul-marinho);
+      color: var(--branco);
+      border-top: 5px solid var(--amarelo-ouro);
+      padding: 30px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      border: 2px solid var(--amarelo-ouro);
+      object-fit: cover;
+      background-color: #f7e67d;
+    }
+
+    @media (max-width: 860px) {
+      .header-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .weather-box {
+        text-align: center;
+      }
+
+      .news-card {
+        grid-column: span 12;
+      }
+
+      .publish-form .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-titles h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra Superior de Edição -->
+  <div class="top-ticker">
+    <div class="container ticker-inner">
+      <span id="current-date">EDIÇÃO ESPECIAL • 365 DIAS DE HISTÓRIAS</span>
+      <div class="user-status-bar" id="user-status-bar"></div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Estilo Jornal -->
+  <header class="newspaper-header">
+    <div class="container header-grid">
+      <div class="header-meta-left">
+        <span class="badge-edition">EDIÇÃO DE COLECIONADOR</span>
+        <p>Crônicas, fotografias, vídeos e memórias exclusivas de um ano inesquecível.</p>
+      </div>
+
+      <div class="header-brand">
+        <img
+          id="site-logo-img"
+          src="./logo.jpeg"
+          alt="Logo Um Ano da Vida de Lívia"
+          class="site-logo"
+        />
+        <div class="brand-titles">
+          <h1>Vida da Lívia em um Ano</h1>
+          <p class="subtitle">O DIÁRIO OFICIAL DE MEMÓRIAS, FOTOGRAFIAS, VÍDEOS &amp; ACONTECIMENTOS</p>
+        </div>
+      </div>
+
+      <div class="header-meta-right">
+        <div class="weather-box">
+          <strong>PREVISÃO DO ANO</strong>
+          <span>100% de momentos únicos</span>
+          <small id="storage-engine-badge" class="storage-badge">Banco: Verificando...</small>
+          <small id="saved-posts-count" class="storage-badge">0 matérias salvas no banco</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navegação por Cadernos / Editorias -->
+    <nav class="newspaper-nav">
+      <div class="container nav-inner">
+        <ul class="nav-links">
+          <li><a href="#capa" class="active" data-filter="todos">Capa Principal</a></li>
+          <li><a href="#cotidiano" data-filter="Cotidiano">Cotidiano</a></li>
+          <li><a href="#viagens" data-filter="Viagens & Passeios">Viagens &amp; Passeios</a></li>
+          <li><a href="#especiais" data-filter="Momentos Especiais">Momentos Especiais</a></li>
+        </ul>
+        <div class="nav-actions" id="nav-actions"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container main-content">
+    <!-- Painel Exclusivo da Lívia -->
+    <section id="livia-publisher-panel" class="publisher-box hidden">
+      <div class="publisher-header">
+        <div>
+          <span class="tag-admin">REDAÇÃO EXCLUSIVA • ADMINISTRADORA</span>
+          <h2>Publicar Nova Reportagem (Foto ou Vídeo)</h2>
+        </div>
+        <div class="publisher-controls">
+          <button type="button" class="btn btn-small btn-secondary" onclick="togglePublisherForm()">Minimizar / Expandir</button>
+          <button type="button" class="btn btn-small btn-outline" onclick="askRestoreInitialPosts()">Restaurar Edições Iniciais</button>
+        </div>
+      </div>
+
+      <form id="publish-form" class="publish-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="post-headline">Manchete Principal *</label>
+            <input type="text" id="post-headline" placeholder="Ex: Uma tarde inesquecível sob o sol de verão" required />
+          </div>
+          <div class="form-group">
+            <label for="post-category">Caderno / Editoria *</label>
+            <select id="post-category" required>
+              <option value="Cotidiano">Cotidiano</option>
+              <option value="Viagens & Passeios">Viagens &amp; Passeios</option>
+              <option value="Momentos Especiais">Momentos Especiais</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="post-text">Texto da Matéria (Crônica / História) *</label>
+          <textarea id="post-text" rows="4" placeholder="Escreva os detalhes desse dia como uma matéria de jornal..." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="post-media">Selecionar Fotografia ou Vídeo *</label>
+            <input type="file" id="post-media" accept="image/*,video/*" required />
+          </div>
+          <div class="form-group">
+            <label for="post-caption">Descrição / Legenda da Mídia *</label>
+            <input type="text" id="post-caption" placeholder="Ex: Registro feito às 17h na praça central. Arquivo Pessoal." required />
+          </div>
+        </div>
+
+        <div id="media-preview-box" class="media-preview-box hidden">
+          <span class="media-preview-label">Pré-visualização do arquivo selecionado</span>
+          <div id="media-preview-frame" class="media-preview-frame"></div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="publish-submit-btn" class="btn btn-primary">Publicar na Primeira Página</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Aviso de Bloqueio para Visitantes Não Cadastrados -->
+    <section id="paywall-banner" class="paywall-card">
+      <div class="paywall-content">
+        <span class="badge-exclusive">CONTEÚDO RESTRITO A ASSINANTES</span>
+        <h2>Cadastre-se gratuitamente para revelar as fotos e vídeos desta edição</h2>
+        <p>Você pode ler as manchetes e matérias da edição, mas as fotografias e vídeos exclusivos da Lívia são liberados apenas para leitores cadastrados.</p>
+        <div class="paywall-buttons">
+          <button class="btn btn-primary" type="button" onclick="openModal('auth-modal', 'register')">Criar Conta de Leitor</button>
+          <button class="btn btn-outline" type="button" onclick="openModal('auth-modal', 'login')">Já tenho conta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grade Editorial do Jornal -->
+    <section class="newspaper-layout">
+      <div class="section-divider">
+        <span>ÚLTIMAS EDIÇÕES PUBLICADAS</span>
+      </div>
+      <div id="news-feed" class="news-grid"></div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="newspaper-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img
+          id="footer-logo-img"
+          src="logo.png"
+          alt="Logo"
+          class="footer-logo"
+        />
+        <div>
+          <h3>Vida da Lívia em um Ano</h3>
+          <p>Todos os direitos reservados © 2026 • Edição Digital Interativa</p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <p>Jornal pessoal de memórias. Acesso de publicação restrito à editora-chefe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Autenticação -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button class="modal-close" type="button" onclick="closeModal('auth-modal')">&times;</button>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" type="button" id="tab-register" onclick="switchAuthTab('register')">Cadastro Leitor</button>
+        <button class="tab-btn" type="button" id="tab-login" onclick="switchAuthTab('login')">Entrar (Leitor)</button>
+        <button class="tab-btn tab-livia" type="button" id="tab-livia" onclick="switchAuthTab('livia')">Área da Lívia</button>
+      </div>
+
+      <!-- Cadastro de Leitor -->
+      <form id="register-form" class="auth-form">
+        <h3>Assine o Jornal para Ver Fotos e Vídeos</h3>
+        <p class="form-hint">Crie sua conta gratuita com nome de usuário, e-mail e senha.</p>
+
+        <div class="form-group">
+          <label for="reg-username">Nome de Usuário</label>
+          <input type="text" id="reg-username" placeholder="Ex: joaosilva" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Senha</label>
+          <input type="password" id="reg-password" placeholder="Crie uma senha segura" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Cadastrar e Liberar Conteúdo</button>
+      </form>
+
+      <!-- Login de Leitor -->
+      <form id="login-form" class="auth-form hidden">
+        <h3>Entrar como Leitor</h3>
+        <p class="form-hint">Acesse com seu e-mail e senha cadastrados.</p>
+
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" placeholder="Sua senha" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Entrar no Jornal</button>
+      </form>
+
+      <!-- Login Exclusivo da Lívia (Sem credenciais visíveis) -->
+      <form id="livia-form" class="auth-form hidden">
+        <div class="livia-badge-header">
+          <span class="tag-admin">ACESSO RESTRITO À EDITORA-CHEFE</span>
+          <h3>Portal Exclusivo da Lívia</h3>
+          <p class="form-hint">Apenas a Lívia pode entrar aqui para publicar ou remover matérias, fotos e vídeos.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="livia-user">E-mail da Lívia</label>
+          <input type="email" id="livia-user" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="livia-pass">Senha da Lívia</label>
+          <input type="password" id="livia-pass" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Acessar Redação</button>
+      </form>
+
+      <div id="auth-feedback" class="auth-feedback"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação de Exclusão -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width: 400px; text-align: center;">
+      <h3 style="font-family: 'Playfair Display', Georgia, serif; color: var(--azul-marinho); font-size: 1.35rem; margin-bottom: 10px;">
+        Excluir Matéria?
+      </h3>
+      <p style="font-size: 0.92rem; color: var(--texto-suave); margin-bottom: 20px;">
+        Tem certeza de que deseja remover esta matéria e sua mídia do banco de dados compartilhado?
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Sim, Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação para Restaurar Edições Iniciais -->
+  <div id="restore-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
+      <h3 style="font-family: 'Playfair Display', Georgia, serif; color: var(--azul-marinho); font-size: 1.35rem; margin-bottom: 10px;">
+        Restaurar Edições Iniciais?
+      </h3>
+      <p style="font-size: 0.92rem; color: var(--texto-suave); margin-bottom: 20px;">
+        Isso recolocará as matérias iniciais padrão caso você queira vê-las novamente. Suas outras publicações salvas serão mantidas.
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button type="button" class="btn btn-outline" onclick="closeRestoreModal()">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="confirm-restore-btn">Sim, Restaurar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="toast-notification hidden"></div>
+
+  <script>
+    /* ==========================================================================
+       BANCO DE DADOS GLOBAL COMPARTILHADO:
+       window.__VDL_SHARED_STORE__ + IndexedDB + localStorage/sessionStorage/window.name
+       ========================================================================== */
+
+    const LIVIA_ADMIN = {
+      username: 'Lívia (Editora-Chefe)',
+      email: 'livia@2008',
+      password: '654321',
+      role: 'admin'
+    };
+
+    const DB_NAME = 'VidaDaLiviaJornalDB_v3';
+    const DB_VERSION = 1;
+    const STORE_POSTS = 'posts';
+    const STORE_USERS = 'users';
+    const STORE_META = 'meta';
+
+    const SESSION_KEY = 'vdl_session_v3';
+    const POSTS_STORAGE_KEY = 'vdl_posts_unified_v3';
+    const USERS_STORAGE_KEY = 'vdl_users_unified_v3';
+    const SEEDED_FLAG_KEY = 'vdl_initial_seeded_v3';
+    const WINDOW_NAME_PREFIX = 'VDL_SHARED_DB_V3::';
+
+    // Logo fallback estilizado com a estética azul, branca e amarela ("UM ANO DA VIDA DE LIVIA")
+    const FALLBACK_LOGO_SVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <rect width="240" height="240" rx="22" fill="#f7e67d"/>
+          <circle cx="152" cy="126" r="54" fill="#f5c518" stroke="#e09f00" stroke-width="4"/>
+          <path d="M98 76 A62 62 0 1 0 124 186 A48 48 0 1 1 98 76 Z" fill="#16429c"/>
+          <polygon points="62,56 66,66 77,66 68,72 71,82 62,76 53,82 56,72 47,66 58,66" fill="#16429c"/>
+          <polygon points="186,52 189,59 197,59 190,64 193,71 186,67 179,71 182,64 175,59 183,59" fill="#16429c"/>
+          <rect x="18" y="18" width="54" height="44" rx="4" transform="rotate(-5 45 40)" fill="#16429c"/>
+          <text x="45" y="49" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="30" fill="#f5c518">U</text>
+          <rect x="78" y="20" width="60" height="42" rx="4" transform="rotate(3 108 41)" fill="#f5c518" stroke="#0b2559" stroke-width="2"/>
+          <text x="108" y="50" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="28" fill="#0b2559">m</text>
+          <rect x="148" y="62" width="44" height="38" rx="4" transform="rotate(-6 170 81)" fill="#16429c"/>
+          <text x="170" y="89" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="24" fill="#f5c518">a</text>
+          <rect x="186" y="56" width="42" height="40" rx="4" transform="rotate(7 207 76)" fill="#0b2559"/>
+          <text x="207" y="84" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="25" fill="#f5c518">N</text>
+          <rect x="16" y="96" width="44" height="42" rx="4" transform="rotate(-4 38 117)" fill="#f5c518" stroke="#0b2559" stroke-width="2"/>
+          <text x="38" y="126" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="28" fill="#0b2559">D</text>
+          <rect x="14" y="156" width="110" height="34" rx="4" transform="rotate(-2 69 173)" fill="#0b2559"/>
+          <text x="69" y="179" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="20" fill="#f5c518">VIDA DE</text>
+          <rect x="114" y="188" width="112" height="36" rx="4" transform="rotate(2 170 206)" fill="#ffffff" stroke="#0b2559" stroke-width="2.5"/>
+          <text x="170" y="213" text-anchor="middle" font-family="Georgia, serif" font-weight="900" font-size="22" fill="#0b2559">LIVIA</text>
+        </svg>
+      `);
+
+    const INITIAL_POSTS = [
+      {
+        id: 'post-1',
+        createdAt: 2000,
+        headline: 'O Primeiro Capítulo de 365 Dias: Um Novo Começo Cheio de Luz',
+        category: 'Momentos Especiais',
+        text: 'Hoje inauguramos oficialmente as páginas digitais deste ano extraordinário. Cada fotografia e vídeo arquivado aqui conta uma história real, um sorriso espontâneo e as pequenas conquistas que transformam dias comuns em memórias eternas.\n\nAssine gratuitamente para revelar todas as imagens e gravações desta edição.',
+        mediaType: 'image',
+        mediaData: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+        caption: 'Paisagem dourada marcando o início da jornada anual. Foto: Arquivo da Redação.',
+        date: 'Edição de Estreia • 2026',
+        author: 'Por Lívia'
+      },
+      {
+        id: 'post-2',
+        createdAt: 1000,
+        headline: 'Em Movimento: Bastidores e Registros em Vídeo do Dia a Dia',
+        category: 'Viagens & Passeios',
+        text: 'Alguns momentos pedem mais do que uma fotografia estática — pedem movimento e a sensação viva de acompanhar cada passeio. Confira este registro audiovisual de demonstração na edição.',
+        mediaType: 'video',
+        mediaData: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+        caption: 'Registro em vídeo capturado ao ar livre. Vídeo: Arquivo Digital.',
+        date: 'Edição Audiovisual • 2026',
+        author: 'Por Lívia'
+      }
+    ];
+
+    let dbInstance = null;
+    let useFallbackStorage = false;
+    let currentFilter = 'todos';
+    let pendingDeletePostId = null;
+
+    // Objeto global compartilhado no window para garantir acesso comum mesmo ao trocar de usuário no celular
+    if (!window.__VDL_SHARED_STORE__) {
+      window.__VDL_SHARED_STORE__ = {
+        posts: [],
+        users: [],
+        seeded: false
+      };
+    }
+    const memoryState = window.__VDL_SHARED_STORE__;
+
+    window.onload = async function () {
+      setupLogoFallbacks();
+      updateHeaderDate();
+      await initStorageEngine();
+      renderUIBySession();
+      await renderNewsFeed();
+      setupEventListeners();
+    };
+
+    function setupLogoFallbacks() {
+      ['site-logo-img', 'footer-logo-img'].forEach((id) => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.addEventListener('error', () => {
+          if (img.src !== FALLBACK_LOGO_SVG) {
+            img.src = FALLBACK_LOGO_SVG;
+          }
+        });
+      });
+    }
+
+    function updateHeaderDate() {
+      const dateEl = document.getElementById('current-date');
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const today = new Date().toLocaleDateString('pt-BR', options).toUpperCase();
+      dateEl.textContent = `${today} • EDIÇÃO DIGITAL`;
+    }
+
+    function updateSavedPostsCounter(count) {
+      const counterEl = document.getElementById('saved-posts-count');
+      if (counterEl) {
+        counterEl.textContent = count === 1 ? '1 matéria salva no banco' : `${count} matérias salvas no banco`;
+      }
+    }
+
+    // Lê valor de localStorage ou sessionStorage de forma segura em mobile
+    function readWebStorage(key) {
+      try {
+        const lsVal = window.localStorage.getItem(key);
+        if (lsVal !== null && lsVal !== undefined) return lsVal;
+      } catch (e) {
+        // Ignora bloqueio de localStorage
+      }
+      try {
+        const ssVal = window.sessionStorage.getItem(key);
+        if (ssVal !== null && ssVal !== undefined) return ssVal;
+      } catch (e) {
+        // Ignora bloqueio de sessionStorage
+      }
+      return null;
+    }
+
+    // Grava valor nos storages web disponíveis para manter consistência entre trocas de usuário
+    function writeWebStorage(key, value) {
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {
+        // Fallback para sessionStorage se localStorage falhar (ex.: limite de cota em vídeos no mobile)
+      }
+      try {
+        window.sessionStorage.setItem(key, value);
+      } catch (e) {
+        // Ignora se sessionStorage também falhar
+      }
+    }
+
+    function removeWebStorage(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        // Ignora erro ao remover
+      }
+      try {
+        window.sessionStorage.removeItem(key);
+      } catch (e) {
+        // Ignora erro ao remover
+      }
+    }
+
+    // Lê payload salvo em window.name quando disponível
+    function readWindowNamePayload() {
+      try {
+        if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+          const jsonStr = window.name.slice(WINDOW_NAME_PREFIX.length);
+          const parsed = JSON.parse(jsonStr);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch (e) {
+        // Ignora se window.name não contiver JSON válido
+      }
+      return null;
+    }
+
+    // Escreve payload em window.name respeitando limite de tamanho em celulares
+    function writeWindowNamePayload(posts, users, seeded) {
+      try {
+        const serialized = JSON.stringify({
+          posts: Array.isArray(posts) ? posts : [],
+          users: Array.isArray(users) ? users : [],
+          seeded: Boolean(seeded)
+        });
+        if (serialized.length < 3500000) {
+          window.name = WINDOW_NAME_PREFIX + serialized;
+        }
+      } catch (e) {
+        // Ignora restrições de tamanho em window.name
+      }
+    }
+
+    // Hidrata memoryState a partir de window.name e web storages sem descartar publicações existentes
+    function hydrateFromWebStorages() {
+      const wnPayload = readWindowNamePayload();
+      if (wnPayload) {
+        if (Array.isArray(wnPayload.posts) && wnPayload.posts.length > 0) {
+          const map = new Map();
+          for (const p of memoryState.posts) {
+            if (p && p.id) map.set(p.id, p);
+          }
+          for (const p of wnPayload.posts) {
+            if (p && p.id) map.set(p.id, { ...(map.get(p.id) || {}), ...p });
+          }
+          memoryState.posts = Array.from(map.values()).sort(
+            (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+          );
+        }
+        if (Array.isArray(wnPayload.users) && wnPayload.users.length > 0) {
+          const uMap = new Map();
+          for (const u of memoryState.users) {
+            if (u && u.email) uMap.set(u.email, u);
+          }
+          for (const u of wnPayload.users) {
+            if (u && u.email) uMap.set(u.email, u);
+          }
+          memoryState.users = Array.from(uMap.values());
+        }
+        if (wnPayload.seeded) {
+          memoryState.seeded = true;
+        }
+      }
+
+      const rawPosts = readWebStorage(POSTS_STORAGE_KEY);
+      if (rawPosts) {
+        try {
+          const parsed = JSON.parse(rawPosts);
+          if (Array.isArray(parsed)) {
+            const map = new Map();
+            for (const p of memoryState.posts) {
+              if (p && p.id) map.set(p.id, p);
+            }
+            for (const p of parsed) {
+              if (p && p.id) map.set(p.id, { ...(map.get(p.id) || {}), ...p });
+            }
+            memoryState.posts = Array.from(map.values()).sort(
+              (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+            );
+          }
+        } catch (e) {
+          // Mantém lista atual se JSON estiver inválido
+        }
+      }
+
+      const rawUsers = readWebStorage(USERS_STORAGE_KEY);
+      if (rawUsers) {
+        try {
+          const parsedUsers = JSON.parse(rawUsers);
+          if (Array.isArray(parsedUsers)) {
+            const uMap = new Map();
+            for (const u of memoryState.users) {
+              if (u && u.email) uMap.set(u.email, u);
+            }
+            for (const u of parsedUsers) {
+              if (u && u.email) uMap.set(u.email, u);
+            }
+            memoryState.users = Array.from(uMap.values());
+          }
+        } catch (e) {
+          // Mantém lista atual se JSON estiver inválido
+        }
+      }
+
+      if (readWebStorage(SEEDED_FLAG_KEY) === 'true' || memoryState.posts.length > 0) {
+        memoryState.seeded = true;
+      }
+    }
+
+    function persistPostsToWebStorages(posts) {
+      memoryState.posts = [...posts];
+      if (posts.length > 0) {
+        memoryState.seeded = true;
+      }
+      try {
+        writeWebStorage(POSTS_STORAGE_KEY, JSON.stringify(posts));
+        writeWebStorage(SEEDED_FLAG_KEY, 'true');
+      } catch (e) {
+        // Em mídias pesadas no mobile, o IndexedDB e memoryState preservam os dados
+      }
+      writeWindowNamePayload(memoryState.posts, memoryState.users, memoryState.seeded);
+    }
+
+    function persistUsersToWebStorages(users) {
+      memoryState.users = [...users];
+      try {
+        writeWebStorage(USERS_STORAGE_KEY, JSON.stringify(users));
+      } catch (e) {
+        // Mantém em memória caso haja restrição
+      }
+      writeWindowNamePayload(memoryState.posts, memoryState.users, memoryState.seeded);
+    }
+
+    // Inicializa IndexedDB com fallback automático para web storage / window.name / memória compartilhada
+    function initStorageEngine() {
+      return new Promise((resolve) => {
+        const badge = document.getElementById('storage-engine-badge');
+        hydrateFromWebStorages();
+
+        if (!('indexedDB' in window)) {
+          enableFallbackMode(badge, 'Banco: Fallback Sincronizado');
+          resolve();
+          return;
+        }
+
+        try {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+          request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_POSTS)) {
+              db.createObjectStore(STORE_POSTS, { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains(STORE_USERS)) {
+              db.createObjectStore(STORE_USERS, { keyPath: 'email' });
+            }
+            if (!db.objectStoreNames.contains(STORE_META)) {
+              db.createObjectStore(STORE_META, { keyPath: 'key' });
+            }
+          };
+
+          request.onsuccess = async (event) => {
+            dbInstance = event.target.result;
+            useFallbackStorage = false;
+            if (badge) badge.textContent = 'Banco: IndexedDB Unificado';
+            await reconcileAndSeedDatabase();
+            resolve();
+          };
+
+          request.onerror = () => {
+            enableFallbackMode(badge, 'Banco: Fallback Sincronizado');
+            resolve();
+          };
+
+          request.onblocked = () => {
+            enableFallbackMode(badge, 'Banco: Fallback Sincronizado');
+            resolve();
+          };
+        } catch (err) {
+          enableFallbackMode(badge, 'Banco: Fallback Sincronizado');
+          resolve();
+        }
+      });
+    }
+
+    async function enableFallbackMode(badgeEl, labelText) {
+      useFallbackStorage = true;
+      if (badgeEl) badgeEl.textContent = labelText;
+      hydrateFromWebStorages();
+
+      if (memoryState.posts.length === 0 && !memoryState.seeded) {
+        memoryState.posts = [...INITIAL_POSTS];
+        persistPostsToWebStorages(memoryState.posts);
+      }
+      updateSavedPostsCounter(memoryState.posts.length);
+    }
+
+    function getMetaFromIDB(key) {
+      if (useFallbackStorage || !dbInstance) return Promise.resolve(null);
+      return new Promise((resolve) => {
+        try {
+          const tx = dbInstance.transaction(STORE_META, 'readonly');
+          const req = tx.objectStore(STORE_META).get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.value : null);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function setMetaInIDB(key, value) {
+      if (useFallbackStorage || !dbInstance) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = dbInstance.transaction(STORE_META, 'readwrite');
+          const req = tx.objectStore(STORE_META).put({ key, value });
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function readRawPostsFromIDB() {
+      if (useFallbackStorage || !dbInstance) return Promise.resolve([]);
+      return new Promise((resolve) => {
+        try {
+          const tx = dbInstance.transaction(STORE_POSTS, 'readonly');
+          const req = tx.objectStore(STORE_POSTS).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+    }
+
+    function readRawUsersFromIDB() {
+      if (useFallbackStorage || !dbInstance) return Promise.resolve([]);
+      return new Promise((resolve) => {
+        try {
+          const tx = dbInstance.transaction(STORE_USERS, 'readonly');
+          const req = tx.objectStore(STORE_USERS).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        } catch (e) {
+          resolve([]);
+        }
+      });
+    }
+
+    // Reconcilia posts e usuários entre IndexedDB, web storages, window.name e memória compartilhada
+    async function reconcileAndSeedDatabase() {
+      const idbPosts = await readRawPostsFromIDB();
+      const idbUsers = await readRawUsersFromIDB();
+      const idbSeeded = await getMetaFromIDB('seeded');
+
+      const mergedPostsMap = new Map();
+      for (const p of memoryState.posts) {
+        if (p && p.id) mergedPostsMap.set(p.id, p);
+      }
+      for (const p of idbPosts) {
+        if (p && p.id) {
+          const existing = mergedPostsMap.get(p.id);
+          mergedPostsMap.set(p.id, { ...(existing || {}), ...p });
+        }
+      }
+
+      const alreadySeeded = Boolean(idbSeeded || memoryState.seeded || mergedPostsMap.size > 0);
+
+      if (!alreadySeeded) {
+        for (const initPost of INITIAL_POSTS) {
+          mergedPostsMap.set(initPost.id, initPost);
+          await putPostToIDBOnly(initPost);
+        }
+        await setMetaInIDB('seeded', true);
+      } else if (idbSeeded || memoryState.seeded) {
+        await setMetaInIDB('seeded', true);
+      }
+
+      const finalPosts = Array.from(mergedPostsMap.values()).sort(
+        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+      );
+      memoryState.posts = finalPosts;
+      persistPostsToWebStorages(finalPosts);
+      updateSavedPostsCounter(finalPosts.length);
+
+      const mergedUsersMap = new Map();
+      for (const u of memoryState.users) {
+        if (u && u.email) mergedUsersMap.set(u.email, u);
+      }
+      for (const u of idbUsers) {
+        if (u && u.email) mergedUsersMap.set(u.email, u);
+      }
+      const finalUsers = Array.from(mergedUsersMap.values());
+      memoryState.users = finalUsers;
+      persistUsersToWebStorages(finalUsers);
+    }
+
+    function putPostToIDBOnly(post) {
+      if (useFallbackStorage || !dbInstance) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = dbInstance.transaction(STORE_POSTS, 'readwrite');
+          const req = tx.objectStore(STORE_POSTS).put(post);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function deletePostFromIDBOnly(postId) {
+      if (useFallbackStorage || !dbInstance) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = dbInstance.transaction(STORE_POSTS, 'readwrite');
+          const req = tx.objectStore(STORE_POSTS).delete(postId);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    function putUserToIDBOnly(user) {
+      if (useFallbackStorage || !dbInstance) return Promise.resolve();
+      return new Promise((resolve) => {
+        try {
+          const tx = dbInstance.transaction(STORE_USERS, 'readwrite');
+          const req = tx.objectStore(STORE_USERS).put(user);
+          req.onsuccess = () => resolve();
+          req.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    // Sempre lê o mural global compartilhado (nunca filtrado por usuário na leitura)
+    async function getAllPostsFromDB() {
+      hydrateFromWebStorages();
+      if (!useFallbackStorage && dbInstance) {
+        const idbPosts = await readRawPostsFromIDB();
+        const map = new Map();
+        for (const p of memoryState.posts) {
+          if (p && p.id) map.set(p.id, p);
+        }
+        for (const p of idbPosts) {
+          if (p && p.id) map.set(p.id, { ...(map.get(p.id) || {}), ...p });
+        }
+        memoryState.posts = Array.from(map.values()).sort(
+          (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+        );
+        if (memoryState.posts.length > 0) {
+          memoryState.seeded = true;
+        }
+      }
+      const ordered = [...memoryState.posts].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      updateSavedPostsCounter(ordered.length);
+      return ordered;
+    }
+
+    async function putPostToDB(post) {
+      const current = await getAllPostsFromDB();
+      const updated = [post, ...current.filter((p) => p.id !== post.id)].sort(
+        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+      );
+      memoryState.posts = updated;
+      persistPostsToWebStorages(updated);
+      await putPostToIDBOnly(post);
+      await setMetaInIDB('seeded', true);
+      updateSavedPostsCounter(updated.length);
+    }
+
+    async function deletePostFromDB(postId) {
+      const current = await getAllPostsFromDB();
+      const filtered = current.filter((p) => p.id !== postId);
+      memoryState.posts = filtered;
+      persistPostsToWebStorages(filtered);
+      await deletePostFromIDBOnly(postId);
+      updateSavedPostsCounter(filtered.length);
+    }
+
+    async function restoreInitialPostsToDB() {
+      const current = await getAllPostsFromDB();
+      const map = new Map();
+      for (const p of current) {
+        if (p && p.id) map.set(p.id, p);
+      }
+      for (const initPost of INITIAL_POSTS) {
+        if (!map.has(initPost.id)) {
+          map.set(initPost.id, initPost);
+          await putPostToIDBOnly(initPost);
+        }
+      }
+      const restored = Array.from(map.values()).sort(
+        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+      );
+      memoryState.posts = restored;
+      persistPostsToWebStorages(restored);
+      await setMetaInIDB('seeded', true);
+      updateSavedPostsCounter(restored.length);
+    }
+
+    async function getAllUsersFromDB() {
+      hydrateFromWebStorages();
+      if (!useFallbackStorage && dbInstance) {
+        const idbUsers = await readRawUsersFromIDB();
+        const map = new Map();
+        for (const u of memoryState.users) {
+          if (u && u.email) map.set(u.email, u);
+        }
+        for (const u of idbUsers) {
+          if (u && u.email) map.set(u.email, u);
+        }
+        memoryState.users = Array.from(map.values());
+      }
+      return [...memoryState.users];
+    }
+
+    async function saveUserToDB(user) {
+      const current = await getAllUsersFromDB();
+      const next = [...current.filter((u) => u.email !== user.email), user];
+      memoryState.users = next;
+      persistUsersToWebStorages(next);
+      await putUserToIDBOnly(user);
+    }
+
+    /* ==========================================================================
+       SESSÃO, AUTENTICAÇÃO E RENDERIZAÇÃO
+       ========================================================================== */
+
+    function getSession() {
+      const raw = readWebStorage(SESSION_KEY);
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function setSession(userObj) {
+      writeWebStorage(SESSION_KEY, JSON.stringify(userObj));
+      await reconcileAndSeedDatabase();
+      renderUIBySession();
+      await renderNewsFeed();
+    }
+
+    // Sai apenas da conta do usuário/leitor sem apagar publicações nem interferir no acesso da Lívia
+    async function logoutUserOnly() {
+      const current = getSession();
+      if (current && current.role === 'reader') {
+        removeWebStorage(SESSION_KEY);
+      }
+      await reconcileAndSeedDatabase();
+      renderUIBySession();
+      await renderNewsFeed();
+      showToast('Você saiu da sua conta de usuário. Todas as notícias e mídias continuam salvas para todos os usuários.');
+    }
+
+    // Sai apenas da sessão da Lívia sem apagar publicações
+    async function logoutAdmin() {
+      const current = getSession();
+      if (current && current.role === 'admin') {
+        removeWebStorage(SESSION_KEY);
+      }
+      await reconcileAndSeedDatabase();
+      renderUIBySession();
+      await renderNewsFeed();
+      showToast('Sessão da redação encerrada. Todas as publicações permanecem salvas no mural compartilhado.');
+    }
+
+    function renderUIBySession() {
+      const session = getSession();
+      const statusBar = document.getElementById('user-status-bar');
+      const navActions = document.getElementById('nav-actions');
+      const paywallBanner = document.getElementById('paywall-banner');
+      const publisherPanel = document.getElementById('livia-publisher-panel');
+
+      if (!session) {
+        statusBar.innerHTML = `<span>Modo Visitante (Fotos e vídeos bloqueados)</span>`;
+        navActions.innerHTML = `
+          <button class="btn btn-outline btn-small" type="button" onclick="openModal('auth-modal', 'login')">Entrar</button>
+          <button class="btn btn-primary btn-small" type="button" onclick="openModal('auth-modal', 'register')">Cadastrar-se</button>
+        `;
+        paywallBanner.classList.remove('hidden');
+        publisherPanel.classList.add('hidden');
+      } else if (session.role === 'admin') {
+        statusBar.innerHTML = `
+          <span class="status-pill">EDITORA-CHEFE: ${escapeHTML(session.username)}</span>
+          <button class="btn btn-secondary btn-small" type="button" onclick="logoutAdmin()">Sair da Redação</button>
+        `;
+        navActions.innerHTML = `
+          <button class="btn btn-outline btn-small" type="button" onclick="logoutAdmin()">Sair da Redação</button>
+        `;
+        paywallBanner.classList.add('hidden');
+        publisherPanel.classList.remove('hidden');
+      } else {
+        statusBar.innerHTML = `
+          <span class="status-pill">ASSINANTE: @${escapeHTML(session.username)}</span>
+          <button class="btn btn-user-logout btn-small" type="button" onclick="logoutUserOnly()">Sair da Conta</button>
+        `;
+        navActions.innerHTML = `
+          <button class="btn btn-user-logout btn-small" type="button" onclick="logoutUserOnly()">Sair da Conta</button>
+        `;
+        paywallBanner.classList.add('hidden');
+        publisherPanel.classList.add('hidden');
+      }
+    }
+
+    function renderMediaElement(post, isUnlocked) {
+      const isVideo =
+        post.mediaType === 'video' ||
+        (typeof post.mediaData === 'string' &&
+          (post.mediaData.startsWith('data:video') || post.mediaData.endsWith('.mp4')));
+
+      if (!isUnlocked) {
+        const thumbSrc =
+          post.mediaType === 'image' && post.mediaData
+            ? post.mediaData
+            : 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=60';
+        return `
+          <img src="${escapeHTML(thumbSrc)}" alt="Conteúdo bloqueado" class="article-media" />
+          <div class="lock-overlay">
+            <span>🔒 ${isVideo ? 'Vídeo exclusivo' : 'Fotografia exclusiva'} para leitores cadastrados</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button class="btn btn-secondary btn-small" type="button" onclick="openModal('auth-modal', 'register')">
+                Cadastrar-se para Ver
+              </button>
+              <button class="btn btn-outline btn-small" type="button" onclick="openModal('auth-modal', 'login')">
+                Entrar
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (isVideo) {
+        return `
+          <video src="${escapeHTML(post.mediaData)}" class="article-media" controls playsinline preload="metadata"></video>
+        `;
+      }
+
+      return `
+        <img src="${escapeHTML(post.mediaData)}" alt="${escapeHTML(post.caption)}" class="article-media" />
+      `;
+    }
+
+    async function renderNewsFeed() {
+      const feedContainer = document.getElementById('news-feed');
+      const session = getSession();
+      const isUnlocked = Boolean(session);
+      const isLivia = session && session.role === 'admin';
+
+      const posts = await getAllPostsFromDB();
+      const filteredPosts =
+        currentFilter === 'todos' ? posts : posts.filter((p) => p.category === currentFilter);
+
+      if (filteredPosts.length === 0) {
+        feedContainer.innerHTML = `
+          <div style="grid-column: span 12; text-align: center; padding: 40px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <h3>Nenhuma matéria publicada nesta editoria ainda.</h3>
+          </div>
+        `;
+        return;
+      }
+
+      feedContainer.innerHTML = filteredPosts
+        .map(
+          (post) => `
+          <article class="news-card">
+            <div>
+              <div class="article-meta">
+                <span class="article-category">${escapeHTML(post.category)}</span>
+                <span>${escapeHTML(post.date)}</span>
+              </div>
+
+              <h2 class="article-headline">${escapeHTML(post.headline)}</h2>
+
+              <figure class="photo-figure">
+                <div class="photo-wrapper ${isUnlocked ? '' : 'photo-locked'}">
+                  ${renderMediaElement(post, isUnlocked)}
+                </div>
+                <figcaption class="photo-caption">
+                  <strong>Registro ${post.mediaType === 'video' ? 'em Vídeo' : 'Fotográfico'}:</strong>
+                  ${
+                    isUnlocked
+                      ? escapeHTML(post.caption)
+                      : 'Legenda completa disponível após cadastro ou login.'
+                  }
+                </figcaption>
+              </figure>
+
+              <div class="article-body">${escapeHTML(post.text)}</div>
+            </div>
+
+            <div class="article-footer">
+              <span><strong>${escapeHTML(post.author)}</strong> • Redação Vida da Lívia</span>
+              ${
+                isLivia
+                  ? `<button class="btn btn-danger" type="button" onclick="askDeletePost('${escapeHTML(post.id)}')">Excluir Matéria</button>`
+                  : ''
+              }
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function updateMediaInputPreview() {
+      const fileInput = document.getElementById('post-media');
+      const previewBox = document.getElementById('media-preview-box');
+      const previewFrame = document.getElementById('media-preview-frame');
+      const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+
+      if (!file) {
+        previewBox.classList.add('hidden');
+        previewFrame.innerHTML = '';
+        return;
+      }
+
+      const tempUrl = URL.createObjectURL(file);
+      previewBox.classList.remove('hidden');
+      if (file.type.startsWith('video/')) {
+        previewFrame.innerHTML = `<video src="${tempUrl}" controls playsinline></video>`;
+      } else {
+        previewFrame.innerHTML = `<img src="${tempUrl}" alt="Pré-visualização da mídia" />`;
+      }
+    }
+
+    function setupEventListeners() {
+      document.querySelectorAll('.nav-links a').forEach((link) => {
+        link.addEventListener('click', async (e) => {
+          e.preventDefault();
+          document.querySelectorAll('.nav-links a').forEach((l) => l.classList.remove('active'));
+          link.classList.add('active');
+          currentFilter = link.dataset.filter;
+          await renderNewsFeed();
+        });
+      });
+
+      document.getElementById('post-media').addEventListener('change', updateMediaInputPreview);
+
+      // Cadastro de Leitor
+      document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('reg-username').value.trim();
+        const email = document.getElementById('reg-email').value.trim().toLowerCase();
+        const password = document.getElementById('reg-password').value;
+
+        if (email === LIVIA_ADMIN.email) {
+          showAuthFeedback('Este e-mail é reservado. Utilize a aba "Área da Lívia".', 'error');
+          return;
+        }
+
+        const users = await getAllUsersFromDB();
+        if (users.some((u) => u.email === email)) {
+          showAuthFeedback('Este e-mail já está cadastrado. Acesse a aba "Entrar".', 'error');
+          return;
+        }
+
+        const newUser = { username, email, password, role: 'reader' };
+        await saveUserToDB(newUser);
+        await setSession(newUser);
+        e.target.reset();
+        closeModal('auth-modal');
+        showToast(`Bem-vindo(a), @${username}! Todas as notícias salvas estão liberadas.`);
+      });
+
+      // Login de Leitor
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const password = document.getElementById('login-password').value;
+
+        const users = await getAllUsersFromDB();
+        const foundUser = users.find((u) => u.email === email && u.password === password);
+
+        if (!foundUser) {
+          showAuthFeedback('E-mail ou senha incorretos.', 'error');
+          return;
+        }
+
+        await setSession(foundUser);
+        e.target.reset();
+        closeModal('auth-modal');
+        showToast(`Olá, @${foundUser.username}! Mural atualizado com todas as matérias.`);
+      });
+
+      // Login Exclusivo da Lívia (livia@2008 / 654321)
+      document.getElementById('livia-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const userInput = document.getElementById('livia-user').value.trim().toLowerCase();
+        const passInput = document.getElementById('livia-pass').value;
+
+        if (userInput === LIVIA_ADMIN.email && passInput === LIVIA_ADMIN.password) {
+          await setSession(LIVIA_ADMIN);
+          e.target.reset();
+          closeModal('auth-modal');
+          showToast('Bem-vinda de volta à redação, Lívia!');
+        } else {
+          showAuthFeedback('Acesso negado! E-mail ou senha incorretos.', 'error');
+        }
+      });
+
+      // Publicação de Nova Matéria com Foto ou Vídeo (Apenas Lívia)
+      document.getElementById('publish-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const session = getSession();
+        if (!session || session.role !== 'admin') {
+          showToast('Apenas a Lívia tem permissão para publicar.');
+          return;
+        }
+
+        const headline = document.getElementById('post-headline').value.trim();
+        const category = document.getElementById('post-category').value;
+        const text = document.getElementById('post-text').value.trim();
+        const caption = document.getElementById('post-caption').value.trim();
+        const fileInput = document.getElementById('post-media');
+        const submitBtn = document.getElementById('publish-submit-btn');
+        const file = fileInput.files[0];
+
+        if (!file) return;
+
+        const isVideo = file.type.startsWith('video/');
+        const mediaType = isVideo ? 'video' : 'image';
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvando no banco compartilhado...';
+
+        const reader = new FileReader();
+        reader.onload = async function (event) {
+          const now = new Date();
+          const formattedDate = now.toLocaleDateString('pt-BR', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+
+          const newPost = {
+            id: 'post-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            createdAt: Date.now(),
+            headline,
+            category,
+            text,
+            mediaType,
+            mediaData: event.target.result,
+            caption,
+            date: formattedDate,
+            author: 'Por Lívia'
+          };
+
+          await putPostToDB(newPost);
+          e.target.reset();
+          updateMediaInputPreview();
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Publicar na Primeira Página';
+          await renderNewsFeed();
+          showToast('Matéria publicada e salva para todos os usuários!');
+        };
+
+        reader.onerror = function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Publicar na Primeira Página';
+          showToast('Não foi possível ler o arquivo selecionado.');
+        };
+
+        reader.readAsDataURL(file);
+      });
+
+      // Confirmar exclusão de matéria (Apenas Lívia)
+      document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+        const session = getSession();
+        if (session && session.role === 'admin' && pendingDeletePostId) {
+          await deletePostFromDB(pendingDeletePostId);
+          await renderNewsFeed();
+          showToast('Matéria removida do banco compartilhado.');
+        }
+        closeConfirmModal();
+      });
+
+      // Confirmar restauração das edições iniciais (Apenas Lívia)
+      document.getElementById('confirm-restore-btn').addEventListener('click', async () => {
+        const session = getSession();
+        if (session && session.role === 'admin') {
+          await restoreInitialPostsToDB();
+          await renderNewsFeed();
+          showToast('Edições iniciais restauradas sem perder suas publicações.');
+        }
+        closeRestoreModal();
+      });
+    }
+
+    function askDeletePost(postId) {
+      pendingDeletePostId = postId;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      pendingDeletePostId = null;
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function askRestoreInitialPosts() {
+      const session = getSession();
+      if (!session || session.role !== 'admin') return;
+      document.getElementById('restore-modal').classList.remove('hidden');
+    }
+
+    function closeRestoreModal() {
+      document.getElementById('restore-modal').classList.add('hidden');
+    }
+
+    function openModal(modalId, defaultTab = 'register') {
+      document.getElementById(modalId).classList.remove('hidden');
+      switchAuthTab(defaultTab);
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+      document.getElementById('auth-feedback').textContent = '';
+    }
+
+    function switchAuthTab(tabName) {
+      const forms = {
+        register: document.getElementById('register-form'),
+        login: document.getElementById('login-form'),
+        livia: document.getElementById('livia-form')
+      };
+      const tabs = {
+        register: document.getElementById('tab-register'),
+        login: document.getElementById('tab-login'),
+        livia: document.getElementById('tab-livia')
+      };
+
+      Object.keys(forms).forEach((key) => {
+        forms[key].classList.toggle('hidden', key !== tabName);
+        tabs[key].classList.toggle('active', key === tabName);
+      });
+
+      document.getElementById('auth-feedback').textContent = '';
+    }
+
+    function showAuthFeedback(message, type) {
+      const fb = document.getElementById('auth-feedback');
+      fb.textContent = message;
+      fb.className = `auth-feedback ${type}`;
+    }
+
+    function togglePublisherForm() {
+      document.getElementById('publish-form').classList.toggle('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3400);
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>'"]/g, (tag) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+  </script>
+</body>
+</html>
