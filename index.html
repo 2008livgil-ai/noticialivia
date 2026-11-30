@@ -1090,6 +1090,7 @@
     const USERS_STORAGE_KEY = 'vdl_users_unified_v3';
     const SEEDED_FLAG_KEY = 'vdl_initial_seeded_v3';
     const WINDOW_NAME_PREFIX = 'VDL_SHARED_DB_V3::';
+    const API_BASE = '/api';
 
     // Logo fallback estilizado com a estética azul, branca e amarela ("UM ANO DA VIDA DE LIVIA")
     const FALLBACK_LOGO_SVG =
@@ -1579,8 +1580,35 @@
       });
     }
 
+    async function apiRequest(method, path, body) {
+      try {
+        const session = getSession();
+        const headers = { 'Content-Type': 'application/json' };
+        if (session && session.token) headers.Authorization = 'Bearer ' + session.token;
+        const response = await fetch(API_BASE + path, {
+          method,
+          headers,
+          body: body === undefined ? undefined : JSON.stringify(body)
+        });
+        if (!response.ok) return null;
+        return await response.json();
+      } catch (e) {
+        return null;
+      }
+    }
+
     // Sempre lê o mural global compartilhado (nunca filtrado por usuário na leitura)
     async function getAllPostsFromDB() {
+      const remotePosts = await apiRequest('GET', '/posts');
+      if (remotePosts !== null) {
+        memoryState.posts = remotePosts.sort(
+          (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+        );
+        persistPostsToWebStorages(memoryState.posts);
+        updateSavedPostsCounter(memoryState.posts.length);
+        return [...memoryState.posts];
+      }
+
       hydrateFromWebStorages();
       if (!useFallbackStorage && dbInstance) {
         const idbPosts = await readRawPostsFromIDB();
@@ -1604,6 +1632,16 @@
     }
 
     async function putPostToDB(post) {
+      const remoteSaved = await apiRequest('PUT', '/posts/' + encodeURIComponent(post.id), post);
+      if (remoteSaved !== null) {
+        memoryState.posts = remoteSaved.sort(
+          (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+        );
+        persistPostsToWebStorages(memoryState.posts);
+        updateSavedPostsCounter(memoryState.posts.length);
+        return;
+      }
+
       const current = await getAllPostsFromDB();
       const updated = [post, ...current.filter((p) => p.id !== post.id)].sort(
         (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
@@ -1616,6 +1654,16 @@
     }
 
     async function deletePostFromDB(postId) {
+      const remotePosts = await apiRequest('DELETE', '/posts/' + encodeURIComponent(postId));
+      if (remotePosts !== null) {
+        memoryState.posts = remotePosts.sort(
+          (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+        );
+        persistPostsToWebStorages(memoryState.posts);
+        updateSavedPostsCounter(memoryState.posts.length);
+        return;
+      }
+
       const current = await getAllPostsFromDB();
       const filtered = current.filter((p) => p.id !== postId);
       memoryState.posts = filtered;
@@ -1633,6 +1681,7 @@
       for (const initPost of INITIAL_POSTS) {
         if (!map.has(initPost.id)) {
           map.set(initPost.id, initPost);
+          await apiRequest('PUT', '/posts/' + encodeURIComponent(initPost.id), initPost);
           await putPostToIDBOnly(initPost);
         }
       }
@@ -1646,6 +1695,13 @@
     }
 
     async function getAllUsersFromDB() {
+      const remoteUsers = await apiRequest('GET', '/users');
+      if (remoteUsers !== null) {
+        memoryState.users = remoteUsers;
+        persistUsersToWebStorages(remoteUsers);
+        return [...remoteUsers];
+      }
+
       hydrateFromWebStorages();
       if (!useFallbackStorage && dbInstance) {
         const idbUsers = await readRawUsersFromIDB();
@@ -1662,6 +1718,13 @@
     }
 
     async function saveUserToDB(user) {
+      const remoteUser = await apiRequest('PUT', '/users/' + encodeURIComponent(user.email), user);
+      if (remoteUser !== null) {
+        memoryState.users = remoteUser;
+        persistUsersToWebStorages(remoteUser);
+        return;
+      }
+
       const current = await getAllUsersFromDB();
       const next = [...current.filter((u) => u.email !== user.email), user];
       memoryState.users = next;
@@ -1918,8 +1981,7 @@
         const email = document.getElementById('login-email').value.trim().toLowerCase();
         const password = document.getElementById('login-password').value;
 
-        const users = await getAllUsersFromDB();
-        const foundUser = users.find((u) => u.email === email && u.password === password);
+        const foundUser = await apiRequest('POST', '/auth/login', { email, password });
 
         if (!foundUser) {
           showAuthFeedback('E-mail ou senha incorretos.', 'error');
@@ -1938,8 +2000,13 @@
         const userInput = document.getElementById('livia-user').value.trim().toLowerCase();
         const passInput = document.getElementById('livia-pass').value;
 
-        if (userInput === LIVIA_ADMIN.email && passInput === LIVIA_ADMIN.password) {
-          await setSession(LIVIA_ADMIN);
+        const loginResult = await apiRequest('POST', '/auth/livia', {
+          email: userInput,
+          password: passInput
+        });
+
+        if (loginResult && loginResult.role === 'admin') {
+          await setSession(loginResult);
           e.target.reset();
           closeModal('auth-modal');
           showToast('Bem-vinda de volta à redação, Lívia!');
